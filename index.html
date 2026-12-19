@@ -6,11 +6,251 @@
   <title>Mixland - CRM Landing Page</title>
   <meta name="description" content="Easy way to achieve customer satisfaction.">
 
+  <!-- Google Fonts used in the Figma design -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@700&family=Heebo&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <!-- Sections will be added one by one -->
+  <!-- ========== Header / Navbar ========== -->
+  <header class="header">
+    <nav class="navbar container">
+      <a href="#" class="logo">Mixland</a>
+
+      <ul class="nav-links">
+        <li><a href="#">Demos</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Pages</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="#" class="nav-login">Login</a>
+        <a href="#" class="btn btn-primary">Get Started Free</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ========== Hero ========== -->
+    <section class="hero">
+      <div class="container hero-content">
+        <h1 class="hero-title">Easy way to achieve customer satisfaction</h1>
+        <p class="hero-text">
+          Providing all customer service within one software. Our landing page template works
+          on all devices and we have completely redesigned the project management experience.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#" class="btn btn-primary">Get Started</a>
+          <a href="#" class="btn-video">
+            <span class="play-icon">&#9654;</span>
+            Watch our video
+          </a>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="hero-image placeholder"></div>
+      </div>
+    </section>
+
+    <!-- ========== Features ========== -->
+    <section class="features">
+      <div class="container features-grid">
+        <article class="feature-card">
+          <div class="feature-icon icon-blue"></div>
+          <h3>Multiple Modern Layouts</h3>
+          <p>With lots of unique blocks, you can easily build a page without coding. Build your next landing page quickly.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon icon-yellow"></div>
+          <h3>Built with TailwindCSS</h3>
+          <p>With lots of unique blocks, you can easily build a page without coding. Build your next landing page quickly.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon icon-green"></div>
+          <h3>Fully Responsive</h3>
+          <p>With lots of unique blocks, you can easily build a page without coding. Build your next landing page quickly.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========== Mixland helps you ========== -->
+    <section class="mixland">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">130+ Handcoded Blocks</span>
+          <h2 class="section-title">Mixland helps you<br>build beautiful website</h2>
+        </div>
+
+        <div class="mixland-content">
+          <ul class="mixland-list">
+            <li class="mixland-item active">
+              <div class="circle-icon icon-red"></div>
+              <h3>Simply Copy &amp; Paste</h3>
+              <p>Many desktop publishing packages and web page editors now use for them.</p>
+            </li>
+
+            <li class="mixland-item">
+              <div class="circle-icon icon-green"></div>
+              <h3>Easy to Customize</h3>
+              <p>Many desktop publishing packages and web page editors now use for them.</p>
+            </li>
+
+            <li class="mixland-item">
+              <div class="circle-icon icon-blue"></div>
+              <h3>Made with TailwindCSS</h3>
+              <p>Many desktop publishing packages and web page editors now use for them.</p>
+            </li>
+          </ul>
+
+          <div class="mixland-image placeholder"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Digital products ========== -->
+    <section class="products">
+      <div class="container products-content">
+        <div class="products-image placeholder"></div>
+
+        <div class="products-text">
+          <h2 class="title-md">Managing &amp; selling digital products is now easier.</h2>
+          <p>
+            Digital products are where it’s at! There are so many benefits to selling digital
+            products. It’s easy to get started and they can be extremely profitable with smart
+            entrepreneurs and creatives.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Stats (dark) ========== -->
+    <section class="stats">
+      <div class="container stats-content">
+        <div class="stats-text">
+          <h2 class="title-md">Effectively track real-time and updates from team management</h2>
+          <p>
+            Designed with a simple, user-friendly interface, nTask is a 7-in-1 project
+            management tool that is ideal for both small and large teams. You can create
+            multiple workspaces.
+          </p>
+
+          <div class="facts">
+            <div class="fact">
+              <span class="fact-number">12K+</span>
+              <span class="fact-label">Project<br>Created</span>
+            </div>
+            <div class="fact">
+              <span class="fact-number">1947</span>
+              <span class="fact-label">Agencies Joined</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- three image blocks placed like a collage -->
+        <div class="stats-images">
+          <div class="stats-img stats-img-big placeholder"></div>
+          <div class="stats-img stats-img-small placeholder"></div>
+          <div class="stats-img stats-img-front placeholder"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Pricing ========== -->
+    <section class="pricing">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Pricing &amp; Plans</h2>
+          <p class="pricing-subtitle">
+            Both a free trial and a free set of features for anyone who wants to use them.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-card">
+            <span class="price-tag">Basic</span>
+            <p class="price">$29</p>
+            <ul class="price-list">
+              <li>1 Graphic Design Module</li>
+              <li>1 Front-end Module</li>
+            </ul>
+            <a href="#" class="btn btn-white">Get Started</a>
+          </article>
+
+          <!-- The middle card is the highlighted one (dark and taller) -->
+          <article class="price-card price-card-featured">
+            <span class="price-tag">Standard</span>
+            <p class="price">$69</p>
+            <ul class="price-list">
+              <li>1 Graphic Design Module</li>
+              <li>1 Front-end Module</li>
+              <li>2 Marketing Module</li>
+              <li>30 Minutes Mentor Class</li>
+            </ul>
+            <a href="#" class="btn btn-primary">Get Started</a>
+          </article>
+
+          <article class="price-card">
+            <span class="price-tag">Premium</span>
+            <p class="price">$99</p>
+            <ul class="price-list">
+              <li>All Modules</li>
+              <li>1 Hour Mentor Class</li>
+            </ul>
+            <a href="#" class="btn btn-white">Get Started</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Testimonial ========== -->
+    <section class="testimonial">
+      <div class="container testimonial-content">
+        <div class="avatar placeholder"></div>
+
+        <blockquote>
+          <p class="quote">
+            “OMG! I cannot believe that I have got a brand new landing page after getting
+            Omega. It was super easy to edit and publish.”
+          </p>
+          <cite class="author">Jonathan Taylor</cite>
+        </blockquote>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== Footer (blue call-to-action + bottom bar) ========== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="cta">
+        <h2 class="cta-title">Start learning new things &amp; build your skills today</h2>
+        <p class="cta-text">Build your next landing page fast &amp; easy</p>
+
+        <div class="cta-buttons">
+          <a href="#" class="btn btn-white">Get Started</a>
+          <a href="#" class="btn btn-dark">Get Started Free</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; Copyright 2022, All Rights Reserved</p>
+
+        <ul class="footer-links">
+          <li><a href="#">Support</a></li>
+          <li><a href="#">Terms &amp; Conditions</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
 
   <script src="js/main.js"></script>
 </body>

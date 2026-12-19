@@ -17,26 +17,537 @@ a {
   text-decoration: none;
 }
 
-/* ========== Variables ========== */
+/* ========== Variables (values taken from the Figma file) ========== */
 :root {
-  --color-dark: #111214;
+  /* colors */
+  --color-dark: #12141d;       /* hero background and main text */
+  --color-dark-2: #18181b;     /* dark sections, footer */
   --color-white: #ffffff;
-  --color-primary: #2f6bff;
-  --color-text: #6b6f76;
-  --color-light-bg: #f6f6f7;
+  --color-off-white: #fafafa;  /* light section background, text on dark */
+  --color-primary: #2b59ff;    /* blue buttons and labels */
+  --color-gray-light: #f4f4f5; /* pricing cards */
+  --color-gray-text: #a1a1aa;  /* paragraph on dark background */
+  --color-placeholder: #cfd1d6;
 
-  --container-width: 1140px;
+  /* icon colors */
+  --color-blue: #008eff;
+  --color-yellow: #fabb18;
+  --color-green: #45c646;
+  --color-red: #f23936;
+
+  /* fonts */
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-logo: 'Plus Jakarta Sans', sans-serif;
+  --font-nav: 'Heebo', sans-serif;
+
+  /* layout */
+  --container-width: 1296px;
+  --radius: 10px;
 }
 
 /* ========== Base ========== */
 body {
-  font-family: sans-serif;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 26px;
   color: var(--color-dark);
-  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
 }
 
 .container {
   width: 90%;
   max-width: var(--container-width);
   margin: 0 auto;
+}
+
+/* Grey block used where an image is missing */
+.placeholder {
+  background-color: var(--color-placeholder);
+  border-radius: var(--radius);
+}
+
+/* ========== Buttons ========== */
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 5px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+/* ========== Header / Navbar ========== */
+.header {
+  background-color: var(--color-dark);
+  color: var(--color-off-white);
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 21px 0;
+}
+
+.logo {
+  font-family: var(--font-logo);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.nav-links {
+  display: flex;
+  gap: 48px;
+  list-style: none;
+  font-family: var(--font-nav);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  font-weight: 500;
+}
+
+/* ========== Hero ========== */
+.hero {
+  background-color: var(--color-dark);
+  color: var(--color-white);
+  padding: 72px 0 120px;
+}
+
+.hero-content {
+  text-align: center;
+  max-width: 856px;
+}
+
+.hero-title {
+  font-family: var(--font-heading);
+  font-size: 80px;
+  line-height: 84px;
+  letter-spacing: -1px;
+  margin-bottom: 22px;
+}
+
+.hero-text {
+  max-width: 770px;
+  margin: 0 auto 48px;
+  color: var(--color-off-white);
+  font-size: 20px;
+  line-height: 32px;
+}
+
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 32px;
+  margin-bottom: 72px;
+}
+
+.btn-video {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--color-off-white);
+  font-weight: 500;
+}
+
+.play-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--color-off-white);
+  border-radius: 50%;
+  font-size: 10px;
+}
+
+.hero-image {
+  max-width: 1091px;
+  height: 508px;
+  margin: 0 auto;
+  border-radius: 0;
+}
+
+/* ========== Shared section styles ========== */
+.section-header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.section-label {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: var(--color-primary);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 18px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.section-title {
+  font-family: var(--font-heading);
+  font-size: 48px;
+  line-height: 60px;
+}
+
+/* Colored shape used as an icon until the real icons are exported */
+.feature-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  margin-bottom: 40px;
+}
+
+.circle-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  margin-bottom: 15px;
+}
+
+.icon-blue   { background-color: var(--color-blue); }
+.icon-yellow { background-color: var(--color-yellow); }
+.icon-green  { background-color: var(--color-green); }
+.icon-red    { background-color: var(--color-red); }
+
+/* ========== Features ========== */
+.features {
+  padding: 94px 0;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 120px;
+  max-width: 1173px;
+}
+
+.feature-card h3 {
+  font-size: 24px;
+  line-height: 34px;
+  margin-bottom: 15px;
+}
+
+/* ========== Mixland helps you ========== */
+.mixland {
+  background-color: var(--color-off-white);
+  padding: 115px 0 95px;
+}
+
+.mixland-content {
+  display: grid;
+  grid-template-columns: 416px 1fr;
+  gap: 113px;
+  align-items: center;
+}
+
+.mixland-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.mixland-item {
+  padding: 22px 26px;
+  border-radius: var(--radius);
+}
+
+/* The selected item is a white card with a shadow */
+.mixland-item.active {
+  background-color: var(--color-white);
+  box-shadow: 0 4px 4px rgba(35, 40, 105, 0.08);
+}
+
+.mixland-item h3 {
+  font-size: 21px;
+  line-height: 32px;
+  margin-bottom: 4px;
+}
+
+.mixland-image {
+  height: 450px;
+  border: 1px solid var(--color-dark);
+  box-shadow: 0 4px 60px rgba(0, 0, 0, 0.08);
+}
+
+/* Medium title used in the products and stats sections */
+.title-md {
+  font-family: var(--font-heading);
+  font-size: 42px;
+  line-height: 48px;
+  margin-bottom: 30px;
+}
+
+/* ========== Digital products ========== */
+.products {
+  padding: 121px 0 117px;
+}
+
+.products-content {
+  display: grid;
+  grid-template-columns: 459px 419px;
+  justify-content: center;
+  gap: 178px;
+  align-items: center;
+}
+
+.products-image {
+  height: 404px;
+}
+
+.products-text h2 {
+  color: var(--color-dark-2);
+}
+
+/* ========== Stats (dark) ========== */
+.stats {
+  background-color: var(--color-dark-2);
+  color: var(--color-white);
+  padding: 111px 0;
+}
+
+.stats-content {
+  display: grid;
+  grid-template-columns: 526px 626px;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stats-text p {
+  max-width: 473px;
+  color: var(--color-gray-text);
+  margin-bottom: 60px;
+}
+
+.facts {
+  display: flex;
+  gap: 30px;
+}
+
+.fact {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: 194px;
+}
+
+.fact-number {
+  font-family: var(--font-heading);
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 48px;
+}
+
+.fact-label {
+  font-size: 14px;
+  line-height: 22px;
+}
+
+/* The images are positioned inside a fixed box, like in the design */
+.stats-images {
+  position: relative;
+  height: 461px;
+}
+
+.stats-img {
+  position: absolute;
+}
+
+.stats-img-big {
+  top: 0;
+  left: 0;
+  width: 398px;
+  height: 427px;
+}
+
+.stats-img-small {
+  top: 0;
+  right: 0;
+  width: 212px;
+  height: 186px;
+}
+
+/* This one sits on top of the two others */
+.stats-img-front {
+  bottom: 0;
+  right: 46px;
+  width: 317px;
+  height: 260px;
+  background-color: #84878e;
+}
+
+/* ========== More button colors ========== */
+.btn-white {
+  background-color: var(--color-white);
+  color: var(--color-dark);
+}
+
+.btn-dark {
+  background-color: var(--color-dark);
+  color: var(--color-white);
+}
+
+/* ========== Pricing ========== */
+.pricing {
+  padding: 100px 0 100px;
+}
+
+.pricing-subtitle {
+  max-width: 497px;
+  margin: 16px auto 0;
+  font-size: 18px;
+  line-height: 30px;
+}
+
+.pricing-grid {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end; /* side cards are shorter, so align them at the bottom */
+  gap: 20px;
+}
+
+.price-card {
+  width: 350px;
+  padding: 27px 27px 30px;
+  border-radius: var(--radius);
+  background-color: var(--color-gray-light);
+  color: var(--color-dark-2);
+  text-align: center;
+}
+
+.price-card-featured {
+  padding-top: 54px;
+  background-color: var(--color-dark-2);
+  color: var(--color-white);
+}
+
+.price-tag {
+  display: inline-block;
+  padding: 4px 16px;
+  border-radius: 15px;
+  background-color: var(--color-white);
+  color: #473bf0;
+  font-family: 'DM Sans', var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.price {
+  margin: 20px 0 10px;
+  font-family: var(--font-logo);
+  font-size: 58px;
+  line-height: 80px;
+}
+
+.price-list {
+  list-style: none;
+  margin-bottom: 30px;
+  line-height: 35px;
+}
+
+/* the button fills the card width */
+.price-card .btn {
+  display: block;
+  padding: 18px;
+}
+
+/* ========== Testimonial ========== */
+.testimonial {
+  padding: 66px 0 120px;
+}
+
+.testimonial-content {
+  display: flex;
+  align-items: center;
+  gap: 49px;
+  max-width: 830px;
+}
+
+.avatar {
+  width: 154px;
+  height: 154px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.quote {
+  font-size: 24px;
+  line-height: 37px;
+  margin-bottom: 30px;
+}
+
+.author {
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 30px;
+}
+
+/* ========== Footer ========== */
+.footer {
+  /* white on top, dark from 208px down: the blue box sits on both */
+  background: linear-gradient(var(--color-white) 208px, var(--color-dark-2) 208px);
+  color: var(--color-white);
+  padding-bottom: 66px;
+}
+
+.cta {
+  padding: 73px 20px 80px;
+  border-radius: var(--radius);
+  background-color: var(--color-primary);
+  text-align: center;
+}
+
+.cta-title {
+  max-width: 607px;
+  margin: 0 auto 20px;
+  font-family: var(--font-heading);
+  font-size: 48px;
+  line-height: 60px;
+}
+
+.cta-text {
+  margin-bottom: 30px;
+  font-size: 18px;
+  line-height: 30px;
+}
+
+.cta-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.cta-buttons .btn {
+  width: 206px;
+  padding: 18px;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 66px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 47px;
+  list-style: none;
+  font-weight: 500;
 }
