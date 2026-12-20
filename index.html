@@ -20,17 +20,28 @@
     <nav class="navbar container">
       <a href="#" class="logo">Mixland</a>
 
-      <ul class="nav-links">
-        <li><a href="#">Demos</a></li>
-        <li><a href="#">About</a></li>
-        <li><a href="#">Blog</a></li>
-        <li><a href="#">Pages</a></li>
-        <li><a href="#">Contact</a></li>
-      </ul>
+      <!-- Burger button: only visible on mobile -->
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
 
-      <div class="nav-actions">
-        <a href="#" class="nav-login">Login</a>
-        <a href="#" class="btn btn-primary">Get Started Free</a>
+      <!-- On desktop this wrapper is invisible (display: contents).
+           On mobile it becomes the dropdown menu. -->
+      <div class="nav-menu" id="nav-menu">
+        <ul class="nav-links">
+          <li><a href="#">Demos</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Pages</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <a href="#" class="nav-login">Login</a>
+          <a href="#" class="btn btn-primary">Get Started Free</a>
+        </div>
       </div>
     </nav>
   </header>
