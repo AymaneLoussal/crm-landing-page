@@ -7,9 +7,25 @@
   <meta name="description" content="Easy way to achieve customer satisfaction.">
 
   <!-- Google Fonts used in the Figma design -->
+  <!-- 1. preconnect: open the connection to the font servers early -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@700&family=Heebo&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+  <!-- 2. preload: download the font CSS with high priority -->
+  <!-- 3. only the weights used in the design are loaded -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@700&family=Heebo&family=Inter:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;700&family=Space+Grotesk:wght@700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@700&family=Heebo&family=Inter:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;700&family=Space+Grotesk:wght@700&display=swap">
+
+  <!-- 4. Avoid FOUT: hide the page until the fonts are ready (max 3 seconds).
+       The class is added by JS, so without JS the page is always visible. -->
+  <script>
+    document.documentElement.classList.add('fonts-loading');
+
+    const fontsTimeout = new Promise((resolve) => setTimeout(resolve, 3000));
+
+    window.fontsReady = Promise.race([document.fonts.ready, fontsTimeout]).then(() => {
+      document.documentElement.classList.remove('fonts-loading');
+    });
+  </script>
 
   <link rel="stylesheet" href="css/style.css">
 </head>

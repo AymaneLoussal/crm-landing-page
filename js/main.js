@@ -42,7 +42,11 @@ if (window.gsap && window.ScrollTrigger) {
   // Animations only run if the user did NOT ask for reduced motion
   mm.add('(prefers-reduced-motion: no-preference)', () => {
     // 1. Hero: elements come in one after the other when the page loads
-    const heroTimeline = gsap.timeline({ defaults: { duration: 0.8, ease: 'power3.out' } });
+    // paused: true = wait, it starts only when the fonts are ready (see below)
+    const heroTimeline = gsap.timeline({
+      paused: true,
+      defaults: { duration: 0.8, ease: 'power3.out' },
+    });
 
     heroTimeline
       .from('.navbar', { y: -20, opacity: 0 })
@@ -50,6 +54,15 @@ if (window.gsap && window.ScrollTrigger) {
       .from('.hero-text', { y: 30, opacity: 0 }, '-=0.5')
       .from('.hero-buttons', { y: 20, opacity: 0 }, '-=0.5')
       .from('.hero-image', { y: 60, opacity: 0 }, '-=0.4');
+
+    // When the fonts are ready: start the hero animation, and recalculate
+    // the scroll positions (the real fonts can change the height of the text)
+    const fontsReady = window.fontsReady || Promise.resolve();
+
+    fontsReady.then(() => {
+      heroTimeline.play();
+      ScrollTrigger.refresh();
+    });
 
     // 2. Other sections: elements fade up when they appear on scroll
     const revealElements = [

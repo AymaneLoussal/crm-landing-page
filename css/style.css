@@ -52,6 +52,12 @@ body {
   font-size: 16px;
   line-height: 26px;
   color: var(--color-dark);
+  transition: opacity 0.3s ease;
+}
+
+/* Page is hidden while the fonts load (class added in the <head> script) */
+.fonts-loading body {
+  opacity: 0;
 }
 
 h1,
