@@ -579,6 +579,119 @@ h3 {
 }
 
 /* =====================================================
+   Hover, click and focus effects
+   ===================================================== */
+
+/* Buttons: lift on hover, press on click */
+.btn {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary:hover {
+  background-color: #1f45d6;
+  box-shadow: 0 8px 20px rgba(43, 89, 255, 0.35);
+}
+
+.btn-white:hover {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.btn-dark:hover {
+  background-color: #000000;
+}
+
+/* Nav links: a line grows under the link */
+.nav-links a {
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background-color: var(--color-primary);
+  transition: width 0.25s ease;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.nav-login,
+.footer-links a {
+  transition: opacity 0.2s ease;
+}
+
+.nav-login:hover,
+.footer-links a:hover {
+  opacity: 0.7;
+}
+
+/* Video button: the circle fills with white */
+.play-icon {
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-video:hover .play-icon {
+  background-color: var(--color-off-white);
+  color: var(--color-dark);
+}
+
+/* Feature icons grow a little */
+.feature-icon {
+  transition: transform 0.3s ease;
+}
+
+.feature-card:hover .feature-icon {
+  transform: scale(1.15) rotate(-6deg);
+}
+
+/* Mixland items: clickable cards (the click is handled in main.js) */
+.mixland-item {
+  cursor: pointer;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.mixland-item:hover {
+  background-color: var(--color-white);
+}
+
+/* Pricing cards lift on hover */
+.price-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.price-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* Keyboard users see where they are */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* People who ask their system for less motion get no transitions */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+/* =====================================================
    Responsive
    ===================================================== */
 
