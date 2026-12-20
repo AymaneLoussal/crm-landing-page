@@ -52,6 +52,10 @@ body {
   font-size: 16px;
   line-height: 26px;
   color: var(--color-dark);
+  /* set the white background ourselves, so a browser in dark mode
+     does not show a dark page behind our dark text */
+  background-color: #fff;
+  color-scheme: light;
   transition: opacity 0.3s ease;
 }
 
@@ -95,6 +99,10 @@ h3 {
 
 /* ========== Header / Navbar ========== */
 .header {
+  /* keep the header (and the mobile dropdown) above the hero,
+     even when GSAP adds transforms to the hero elements */
+  position: relative;
+  z-index: 10;
   background-color: var(--color-dark);
   color: var(--color-off-white);
 }
@@ -931,5 +939,11 @@ button:focus-visible {
     justify-content: center;
     gap: 12px 24px;
     white-space: nowrap;
+  }
+
+  /* bigger touch area for fingers */
+  .footer-links a {
+    display: inline-block;
+    padding: 6px 0;
   }
 }
